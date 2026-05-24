@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports - Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 College Library Management System</div>
+        <ul class="nav-menu">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('view_books') }}">View Books</a></li>
+            <li><a href="{{ url_for('my_reports') }}" class="active">My Reports</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>📊 My Reports</h1>
+
+        <div class="report-section">
+            <div class="card report-card">
+                <div class="report-icon">📚</div>
+                <h3>My Issued Books Report</h3>
+                <p>Download a comprehensive report of all books you have issued, including issue dates, return dates, and current status.</p>
+                <div class="button-group">
+                    <a href="{{ url_for('download_my_books_pdf') }}" class="btn btn-primary">
+                        <span>📄</span> Download PDF
+                    </a>
+                    <a href="{{ url_for('download_my_books_csv') }}" class="btn btn-success">
+                        <span>📊</span> Download CSV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

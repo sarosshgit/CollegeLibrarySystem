@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Reports - Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 College Library Management System - Admin</div>
+        <ul class="nav-menu">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('add_book') }}">Add Book</a></li>
+            <li><a href="{{ url_for('view_books') }}">View Books</a></li>
+            <li><a href="{{ url_for('issue_book') }}">Issue Book</a></li>
+            <li><a href="{{ url_for('admin_reports') }}" class="active">Reports</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>📊 Admin Reports Dashboard</h1>
+
+        <div class="reports-grid">
+            <!-- Books Report -->
+            <div class="card report-card">
+                <div class="report-icon">📚</div>
+                <h3>All Books Report</h3>
+                <p>Complete inventory of all books in the library with their current availability status.</p>
+                <div class="button-group">
+                    <a href="{{ url_for('download_all_books_pdf') }}" class="btn btn-primary">
+                        <span>📄</span> PDF
+                    </a>
+                    <a href="{{ url_for('download_all_books_csv') }}" class="btn btn-success">
+                        <span>📊</span> CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Students Report -->
+            <div class="card report-card">
+                <div class="report-icon">👥</div>
+                <h3>All Students Report</h3>
+                <p>List of all registered students with their current book issue count and details.</p>
+                <div class="button-group">
+                    <a href="{{ url_for('download_all_students_pdf') }}" class="btn btn-primary">
+                        <span>📄</span> PDF
+                    </a>
+                    <a href="{{ url_for('download_all_students_csv') }}" class="btn btn-success">
+                        <span>📊</span> CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- Issue History Report -->
+            <div class="card report-card">
+                <div class="report-icon">📋</div>
+                <h3>Issue History Report</h3>
+                <p>Complete transaction history of all book issues and returns with dates and status.</p>
+                <div class="button-group">
+                    <a href="{{ url_for('download_issue_history_pdf') }}" class="btn btn-primary btn-block">
+                        <span>📄</span> Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
